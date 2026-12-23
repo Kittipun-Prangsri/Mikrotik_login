@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connected - สถานะการเชื่อมต่อ (Preview)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e8ecf4;
+            --card-bg: #e8ecf4;
+            --shadow-light: #ffffff;
+            --shadow-dark: #c5cbd7;
+            --text-dark: #2c3a4e;
+            --text-muted: #7b8a9e;
+            --primary-blue: #2563eb;
+            --primary-blue-hover: #1d4ed8;
+            --accent-green: #059669;
+            --danger-red: #ef4444;
+            --danger-red-hover: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient shapes */
+        .ambient-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(197, 203, 215, 0.4));
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .shape-1 {
+            width: 320px;
+            height: 320px;
+            top: -60px;
+            left: -80px;
+        }
+        .shape-2 {
+            width: 260px;
+            height: 260px;
+            bottom: -40px;
+            right: -60px;
+        }
+
+        /* Neumorphic Card */
+        .neu-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            border-radius: 42px;
+            padding: 38px 30px 32px 30px;
+            box-shadow: 20px 20px 50px var(--shadow-dark), -20px -20px 50px var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Top 3D Connected Avatar */
+        .neu-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .neu-avatar-inner {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .neu-avatar svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent-green);
+        }
+
+        /* Typography */
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .subtitle strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* Inset Info Container */
+        .neu-info-container {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-align: right;
+        }
+
+        .info-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197, 203, 215, 0.6), transparent);
+            margin: 2px 0;
+        }
+
+        /* Action Buttons Group */
+        .neu-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Website Link Button */
+        .neu-btn-link {
+            width: 100%;
+            height: 52px;
+            border-radius: 20px;
+            background: var(--card-bg);
+            box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+            color: var(--primary-blue);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .neu-btn-link:hover {
+            box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+            color: var(--primary-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .neu-btn-link:active {
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            transform: translateY(1px);
+        }
+
+        /* Logout Pill Button */
+        .neu-btn-logout {
+            width: 100%;
+            height: 54px;
+            border: none;
+            outline: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+            color: var(--danger-red);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .neu-btn-logout:hover {
+            color: var(--danger-red-hover);
+            box-shadow: 9px 9px 20px var(--shadow-dark), -9px -9px 20px var(--shadow-light);
+            transform: translateY(-1px);
+        }
+
+        .neu-btn-logout:active {
+            box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+            transform: translateY(1px);
+        }
+
+        .badge-hospital {
+            margin-top: 22px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-shape shape-1"></div>
+    <div class="ambient-shape shape-2"></div>
+
+    <div class="neu-card">
+        <!-- Top Connected Badge -->
+        <div class="neu-avatar">
+            <div class="neu-avatar-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="title">Connected</h1>
+        <p class="subtitle">เข้าสู่ระบบด้วย: <strong>khoswifi</strong></p>
+
+        <!-- Neumorphic Inset Info Box -->
+        <div class="neu-info-container">
+            <div class="info-row">
+                <span class="info-label">IP Address</span>
+                <span class="info-value">192.168.2.254</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row">
+                <span class="info-label">MAC Address</span>
+                <span class="info-value" style="font-size: 12px;">00:E0:4C:68:01:C9</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row">
+                <span class="info-label">เวลาเชื่อมต่อ (Uptime)</span>
+                <span class="info-value">12m 45s</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row">
+                <span class="info-label">ดาวน์โหลด / อัปโหลด</span>
+                <span class="info-value">2.4 MB / 850 KB</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row">
+                <span class="info-label">สถานะระบบ</span>
+                <span class="info-value" style="color: #059669;">พร้อมใช้งาน</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="neu-actions">
+            <!-- Logout Form (Preview) -->
+            <button type="button" class="neu-btn-logout" onclick="alert('ออกจากระบบสำเร็จ! จะนำกลับไปหน้า Login')">
+                <span>LOGOUT</span>
+            </button>
+        </div>
+
+        <p class="badge-hospital">🏥 โรงพยาบาลคลองหาด • KHOSTIME WiFi</p>
+    </div>
+
+</body>
+</html>

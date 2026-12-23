@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    $(if logged-in == 'yes')
+    <meta http-equiv="refresh" content="0; url=http://192.168.2.1/status">
+    <script>
+        var target = "$(link-status)";
+        if (!target || target.indexOf("link-status") !== -1 || target.indexOf("hotspot.net") !== -1) {
+            target = "http://192.168.2.1/status";
+        }
+        window.location.replace(target);
+    </script>
+    <style>body { display: none !important; }</style>
+    $(endif)
+    <title>Welcome - Internet Hotspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e8ecf4;
+            --card-bg: #e8ecf4;
+            --shadow-light: #ffffff;
+            --shadow-dark: #c5cbd7;
+            --text-dark: #2c3a4e;
+            --text-muted: #7b8a9e;
+            --text-placeholder: #9ba9bb;
+            --primary-blue: #2563eb;
+            --primary-blue-hover: #1d4ed8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Ambient soft blurred shapes */
+        .ambient-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(197, 203, 215, 0.4));
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shape-1 {
+            width: 320px;
+            height: 320px;
+            top: -60px;
+            left: -80px;
+        }
+
+        .shape-2 {
+            width: 260px;
+            height: 260px;
+            bottom: -40px;
+            right: -60px;
+        }
+
+        /* Neumorphic Card */
+        .neu-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            border-radius: 42px;
+            padding: 40px 32px 36px 32px;
+            box-shadow: 20px 20px 50px var(--shadow-dark), -20px -20px 50px var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Top 3D Avatar / Disc */
+        .neu-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            cursor: default;
+        }
+
+        .neu-avatar-inner {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .neu-avatar svg {
+            width: 30px;
+            height: 30px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+        }
+
+        /* Typography */
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        /* Error / Notice Alert */
+        .neu-alert {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12.5px;
+            margin-bottom: 18px;
+            box-shadow: inset 2px 2px 5px rgba(185, 28, 28, 0.15);
+            text-align: center;
+        }
+
+        /* Form */
+        .login-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Inset Input Containers */
+        .neu-input-wrapper {
+            position: relative;
+            width: 100%;
+            height: 54px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            transition: all 0.25s ease;
+        }
+
+        .neu-input-wrapper:focus-within {
+            box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light), 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+
+        .neu-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 500;
+            color: #000000;
+            padding-right: 8px;
+        }
+
+        .neu-input::placeholder {
+            color: #000000 !important;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        .neu-input::-webkit-input-placeholder {
+            color: #000000 !important;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        .neu-input::-moz-placeholder {
+            color: #000000 !important;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        .neu-input:-ms-input-placeholder {
+            color: #000000 !important;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        /* Password eye icon */
+        .toggle-password {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            outline: none;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-blue);
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Options row: remember & forgot */
+        .neu-options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: -4px;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+        }
+
+        .remember-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .neu-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .neu-checkbox:checked {
+            background: var(--primary-blue);
+            box-shadow: 2px 2px 6px rgba(37, 99, 235, 0.4);
+        }
+
+        .neu-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .forgot-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: var(--primary-blue-hover);
+            text-decoration: underline;
+        }
+
+        /* Neumorphic Login Button */
+        .neu-btn-login {
+            width: 100%;
+            height: 56px;
+            border: none;
+            outline: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+            color: var(--primary-blue);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .neu-btn-login:hover {
+            color: var(--primary-blue-hover);
+            box-shadow: 9px 9px 20px var(--shadow-dark), -9px -9px 20px var(--shadow-light);
+            transform: translateY(-1px);
+        }
+
+        .neu-btn-login:active {
+            box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+            transform: translateY(1px);
+        }
+
+        /* Provider ID / Health ID Dedicated Soft Button */
+        .neu-btn-provider,
+        .neu-btn-health {
+            width: 100%;
+            height: 60px;
+            border-radius: 20px;
+            background: var(--card-bg);
+            box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .neu-btn-provider {
+            border: 1.5px solid rgba(5, 150, 105, 0.35);
+            color: #047857;
+        }
+
+        .neu-btn-provider:hover {
+            box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+            background: rgba(5, 150, 105, 0.05);
+            color: #065f46;
+            transform: translateY(-1px);
+        }
+
+        .neu-btn-health {
+            border: 1.5px solid rgba(2, 132, 199, 0.4);
+            color: #0284c7;
+        }
+
+        .neu-btn-health:hover {
+            box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+            background: rgba(2, 132, 199, 0.06);
+            color: #0369a1;
+            transform: translateY(-1px);
+        }
+
+        .neu-btn-provider:active,
+        .neu-btn-health:active {
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            transform: translateY(1px);
+        }
+
+        /* Divider */
+        .neu-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 16px 0 14px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .neu-divider::before,
+        .neu-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--shadow-dark);
+            box-shadow: 0 1px 0 var(--shadow-light);
+        }
+
+        .neu-divider span {
+            padding: 0 10px;
+        }
+
+        /* Don't have an account row */
+        .neu-register-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 26px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .neu-circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .neu-circle-btn:hover {
+            box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+            transform: scale(1.05);
+        }
+
+        .neu-circle-btn:active {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            transform: scale(0.96);
+        }
+
+        /* Social / SSO Auth Circles (G, f, in) */
+        .neu-social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            margin-bottom: 4px;
+        }
+
+        .neu-social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .neu-social-btn:hover {
+            box-shadow: 6px 6px 15px var(--shadow-dark), -6px -6px 15px var(--shadow-light);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .neu-social-btn:active {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            transform: translateY(0);
+        }
+
+        .badge-hospital {
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        /* Modal Dialog */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 28px 24px;
+            max-width: 320px;
+            width: 100%;
+            box-shadow: 15px 15px 40px var(--shadow-dark), -15px -15px 40px var(--shadow-light);
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* ========================================================
+           Responsive Design Optimization
+           ======================================================== */
+        @media (max-width: 480px) {
+            body {
+                padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)) 14px;
+            }
+
+            .neu-card {
+                padding: 28px 20px 24px 20px;
+                border-radius: 32px;
+                box-shadow: 12px 12px 30px var(--shadow-dark), -12px -12px 30px var(--shadow-light);
+            }
+
+            .neu-avatar {
+                width: 74px;
+                height: 74px;
+                margin-bottom: 18px;
+            }
+
+            .neu-avatar-inner {
+                width: 50px;
+                height: 50px;
+            }
+
+            .neu-avatar svg {
+                width: 26px;
+                height: 26px;
+            }
+
+            .title {
+                font-size: 24px;
+                margin-bottom: 4px;
+            }
+
+            .subtitle {
+                font-size: 12.5px;
+                margin-bottom: 18px;
+            }
+
+            .neu-btn-provider,
+            .neu-btn-health {
+                height: 56px;
+                font-size: 17px;
+                font-weight: 700;
+                border-radius: 18px;
+                margin-top: 12px;
+            }
+
+            .neu-divider {
+                margin: 14px 0 12px 0;
+                font-size: 11px;
+            }
+
+            .login-form {
+                gap: 14px;
+            }
+
+            .neu-input-wrapper {
+                height: 50px;
+                border-radius: 16px;
+                padding: 0 15px;
+            }
+
+            .neu-options-row {
+                font-size: 12px;
+                margin-top: -2px;
+                margin-bottom: 4px;
+            }
+
+            .neu-btn-login {
+                height: 50px;
+                font-size: 14px;
+                border-radius: 16px;
+            }
+
+            .neu-register-row {
+                margin-top: 20px;
+                font-size: 12px;
+            }
+
+            .neu-circle-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .neu-social-row {
+                gap: 12px;
+                margin-top: 18px;
+            }
+
+            .neu-social-btn {
+                width: 42px;
+                height: 42px;
+            }
+
+            .badge-hospital {
+                margin-top: 16px;
+                font-size: 10.5px;
+            }
+        }
+
+        /* Extra small devices (e.g. 320px - 360px phones / compact captive portal webviews) */
+        @media (max-width: 360px) {
+            .neu-card {
+                padding: 22px 14px 20px 14px;
+                border-radius: 24px;
+            }
+
+            .neu-avatar {
+                width: 64px;
+                height: 64px;
+                margin-bottom: 12px;
+            }
+
+            .neu-avatar-inner {
+                width: 42px;
+                height: 42px;
+            }
+
+            .title {
+                font-size: 21px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 14px;
+            }
+
+            .neu-input-wrapper {
+                height: 46px;
+                padding: 0 12px;
+            }
+
+            .neu-btn-login {
+                height: 46px;
+            }
+
+            .neu-btn-provider,
+            .neu-btn-health {
+                height: 52px;
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            .neu-options-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .neu-social-row {
+                gap: 10px;
+            }
+
+            .neu-social-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 13px;
+            }
+        }
+
+        /* Landscape orientation on mobile devices with short vertical viewport */
+        @media (max-height: 550px) and (orientation: landscape) {
+            body {
+                padding: 16px 12px;
+                align-items: flex-start;
+            }
+
+            .neu-card {
+                margin: 0 auto;
+                padding: 20px 24px;
+            }
+
+            .neu-avatar {
+                width: 52px;
+                height: 52px;
+                margin-bottom: 8px;
+            }
+
+            .neu-avatar-inner {
+                width: 36px;
+                height: 36px;
+            }
+
+            .neu-avatar svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .title {
+                font-size: 20px;
+                margin-bottom: 2px;
+            }
+
+            .subtitle {
+                margin-bottom: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-shape shape-1"></div>
+    <div class="ambient-shape shape-2"></div>
+
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-status)" />
+        <input type="hidden" name="popup" value="false" />
+    </form>
+
+    <script src="/md5.js"></script>
+    <script>
+        function doLogin() {
+            document.sendin.username.value = document.login.username.value;
+            document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+    $(endif)
+
+    <div class="neu-card">
+        <!-- Top Lock Icon Badge -->
+        <div class="neu-avatar">
+            <div class="neu-avatar-inner">
+                <!-- 3D Lock & Key Vector -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="19" width="28" height="23" rx="5" fill="url(#lock_body_grad)" stroke="#d97706"
+                        stroke-width="1.5" />
+                    <path d="M16 19V13C16 8.58172 19.5817 5 24 5C28.4183 5 32 8.58172 32 13V19" stroke="#94a3b8"
+                        stroke-width="4" stroke-linecap="round" />
+                    <circle cx="24" cy="28" r="3" fill="#78350f" />
+                    <path d="M24 30V35" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Small gold key -->
+                    <circle cx="34" cy="14" r="3.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" />
+                    <path d="M34 17.5V23M34 20H36.5M34 22H36" stroke="#b45309" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="lock_body_grad" x1="10" y1="19" x2="38" y2="42"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fef08a" />
+                            <stop offset="0.5" stop-color="#f59e0b" />
+                            <stop offset="1" stop-color="#d97706" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <h1 class="title">Welcome</h1>
+        <p class="subtitle">Login to continue your journey</p>
+
+        <!-- Error Message if any -->
+        $(if error)
+        <div class="neu-alert">
+            $(error)
+        </div>
+        $(endif)
+
+        <!-- Health ID Button (เข้าสู่ระบบด้วย Health ID หมอพร้อม) -->
+        <a class="neu-btn-health"
+            href="https://wifi.khostime.site/auth/healthid?link-login-only=$(link-login-only)&dst=$(link-orig)&mac=$(mac)&ip=$(ip)&username=khoswifi"
+            title="เข้าสู่ระบบด้วย Health ID (หมอพร้อม)">
+            <span style="font-size: 24px; line-height: 1;">🏥</span>
+            <span style="font-size: 18px; font-weight: 700; letter-spacing: 0.3px;">เข้าใช้งานด้วย Health ID</span>
+        </a>
+
+        <!-- Divider -->
+        <div class="neu-divider">
+            <span>หรือเข้าสู่ระบบด้วยบัญชีผู้ใช้</span>
+        </div>
+
+        <!-- Form -->
+        <form name="login" class="login-form" action="$(link-login-only)" method="post" $(if chap-id)
+            onSubmit="return doLogin()" $(endif)>
+            <input type="hidden" name="dst" value="$(link-status)" />
+            <input type="hidden" name="popup" value="false" />
+
+            <!-- Username / Email Input -->
+            <div class="neu-input-wrapper">
+                <input type="text" class="neu-input" id="username" name="username" value="$(username)"
+                    placeholder="Username (เช่น kh001 / KHเลขบัตรประชาชน)" required autocomplete="username" />
+            </div>
+
+            <!-- Password Input -->
+            <div class="neu-input-wrapper">
+                <input type="password" class="neu-input" id="password" name="password" placeholder="Password" required
+                    autocomplete="current-password" />
+                <button type="button" class="toggle-password" onclick="togglePasswordVisibility()"
+                    aria-label="Toggle Password Visibility">
+                    <!-- Eye Icon -->
+                    <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Options Row: Remember me & Forgot Password -->
+            <div class="neu-options-row">
+                <label class="remember-wrap">
+                    <input type="checkbox" class="neu-checkbox" id="rememberMe" checked>
+                    <span>Remember me</span>
+                </label>
+                <a href="javascript:void(0)"
+                    onclick="openModal('Forgot Password', 'หากลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบเครือข่าย หรือเคาน์เตอร์ประชาสัมพันธ์')"
+                    class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="neu-btn-login">
+                LOGIN
+            </button>
+        </form>
+
+        <!-- Don't have an account? -->
+        <div class="neu-register-row">
+            <span>Don't have an account?</span>
+            <button type="button" class="neu-circle-btn"
+                onclick="openModal('ลงทะเบียน / ข้อแนะนำ', 'สำหรับผู้รับบริการและเจ้าหน้าที่ สามารถยืนยันตัวตนด้วย Health ID / Provider ID หรือสอบถามจุดลงทะเบียน')"
+                title="Register">+</button>
+        </div>
+
+        <!-- Social / SSO Auth Circles -->
+        <div class="neu-social-row">
+            <!-- H / Health ID (หมอพร้อม) -->
+            <a href="https://wifi.khostime.site/auth/healthid?link-login-only=$(link-login-only)&dst=$(link-orig)&mac=$(mac)&ip=$(ip)&username=khoswifi"
+                class="neu-social-btn" title="Health ID (หมอพร้อม)">
+                <span style="font-weight: 700; font-size: 15px; color: #0284c7;">H</span>
+            </a>
+            <!-- T / ThaID -->
+            <a href="https://wifi.khostime.site/auth/thaid?link-login-only=$(link-login-only)&dst=$(link-orig)&mac=$(mac)&ip=$(ip)&username=khoswifi"
+                class="neu-social-btn" title="ThaID (กรมการปกครอง)">
+                <span style="font-weight: 700; font-size: 15px; color: #4338ca;">T</span>
+            </a>
+            <!-- in / Guest / Info -->
+            <a href="javascript:void(0)"
+                onclick="openModal('Guest Access', 'WiFi โรงพยาบาลคลองหาด เปิดให้บริการแก่ผู้รับบริการและบุคลากร')"
+                class="neu-social-btn" title="Guest Access">
+                <span style="font-weight: 700; font-size: 13px; color: #64748b;">in</span>
+            </a>
+        </div>
+
+        <div style="margin-top: 14px; text-align: center;">
+            <a href="http://192.168.2.1/status" style="font-size: 12px; color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,0.4);">
+                <span>📊 ตรวจสอบสถานะ / ออกจากระบบ (Logout)</span>
+            </a>
+        </div>
+
+        <p class="badge-hospital">🏥 โรงพยาบาลคลองหาด • KHOS WiFi</p>
+    </div>
+
+    <!-- Modal Dialog -->
+    <div class="modal" id="infoModal" onclick="closeModal(event)">
+        <div class="modal-card">
+            <h3 class="modal-title" id="modalTitle">ข้อความ</h3>
+            <p class="modal-desc" id="modalDesc">รายละเอียด</p>
+            <button type="button" class="neu-btn-login" style="height: 44px; font-size: 13px;"
+                onclick="closeModal()">ตกลง</button>
+        </div>
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            } else {
+                passInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            }
+        }
+
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('infoModal').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (!e || e.target.id === 'infoModal' || e.type === 'click') {
+                document.getElementById('infoModal').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

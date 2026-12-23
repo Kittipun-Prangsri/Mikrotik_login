@@ -1,0 +1,55 @@
+# Address pool + DHCP บน interface ที่ใช้ทำ hotspot
+/ip pool add name=hs-pool ranges=19.19.19.10-19.19.19.250
+/ip address add address=19.19.19.1/24 interface=bridge-wifi
+/ip dhcp-server setup   # ทำตาม wizard ชี้ไป bridge-wifi
+
+# สร้าง Hotspot
+/ip hotspot setup
+# interface: bridge-wifi | dns-name: wifi.hospital.local
+
+# ชี้ไป RADIUS
+/radius add service=hotspot address=192.168.88.20 secret="STRONG_SECRET_HERE" timeout=3s
+/ip hotspot profile set [find name=hsprof1] use-radius=yes \
+    login-by=http-chap,https radius-mac-format=XX:XX:XX:XX:XX:XX
+
+# Walled Garden — ต้องเปิดให้เข้าถึงก่อน login
+/ip hotspot walled-garden
+add dst-host=portal.hospital.go.th
+add dst-host=*.moph.go.th
+add dst-host=ksnhub.moph.go.th
+/ip hotspot walled-garden ip
+add dst-address=192.168.88.20 action=accept
+
+
+
+
+/ip hotspot user profile set [find default=yes] shared-users=unlimited
+/ip hotspot user add name=khoswifi password=khoswifi profile=default
+
+
+
+/ip hotspot walled-garden ip
+# 1. เปิดให้เข้ายืนยันตัวตน MOPH Health ID (HTTPS พอร์ต 443)
+add dst-host=moph.id.th action=accept
+add dst-host=*.moph.id.th action=accept
+add dst-host=*.moph.go.th action=accept
+add dst-address=203.151.254.0/24 action=accept
+
+# 2. เปิดให้เข้าเว็บ Auth ของเราผ่าน Cloudflare (HTTPS)
+add dst-host=wifi.khostime.site action=accept
+add dst-host=*.khostime.site action=accept
+add dst-address=104.21.71.19 action=accept
+add dst-address=172.67.142.69 action=accept
+add dst-address=104.16.0.0/12 action=accept
+add dst-address=172.64.0.0/13 action=accept
+
+# 3. เปิดให้เข้าถึงเครื่อง API ภายในวงแลน
+add dst-address=192.168.2.254 action=accept
+
+# 4. เปิดให้เข้า ThaID (กรณีใช้ ThaID)
+add dst-host=*.bora.dopa.go.th action=accept
+add dst-host=imauth.bora.dopa.go.th action=accept
+
+# 5. เปิด Captive Portal Detection ของ Apple/Android
+add dst-host=captive.apple.com action=accept
+add dst-host=connectivitycheck.gstatic.com action=accept

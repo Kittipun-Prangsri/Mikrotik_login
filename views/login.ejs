@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Authentication - Health ID</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="login-container">
+        <div class="brand-header">
+            <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+            <h1>Premium Wi-Fi Access</h1>
+            <p>กรุณายืนยันตัวตนเพื่อเข้าใช้งานอินเทอร์เน็ตความเร็วสูง</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="error-box">
+                <p>⚠️ <%= error %></p>
+            </div>
+        <% } %>
+
+        <div class="action-box">
+            <a href="/auth/healthid" class="btn-healthid">
+                <!-- SVG Icon for Medical/Health -->
+                <svg class="health-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                เข้าสู่ระบบด้วย Health ID
+            </a>
+            <p class="secure-note">ปลอดภัยและได้รับการยืนยันโดยกระทรวงสาธารณสุข (MOPH)</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.npm_cache/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+
+# Backups and temporary files
+*.bak
+*.remote
+untitled folder/
+
+# Logs
+*.log
+npm-debug.log*

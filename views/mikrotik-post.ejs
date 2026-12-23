@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connecting to Wi-Fi...</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="loading-body">
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <h2>กำลังเชื่อมต่ออินเทอร์เน็ต...</h2>
+        <p>กรุณารอสักครู่ ระบบกำลังยืนยันข้อมูลกับ MikroTik</p>
+    </div>
+
+    <!-- ฟอร์มนี้จะซ่อนตัวอยู่ และทำการ POST กลับไปยัง MikroTik อัตโนมัติ -->
+    <form id="mikrotikForm" action="<%= linklogin %>" method="post" style="display: none;">
+        <input type="hidden" name="username" value="<%= username %>">
+        <input type="hidden" name="password" value="<%= password %>">
+    </form>
+
+    <script>
+        // ทำการ submit ฟอร์มกลับไปยัง MikroTik โดยอัตโนมัติ
+        setTimeout(function() {
+            document.getElementById('mikrotikForm').submit();
+        }, 1500); // ดีเลย์เล็กน้อยเพื่อให้ผู้ใช้เห็นหน้าจอโหลด
+    </script>
+</body>
+</html>
